@@ -1,15 +1,108 @@
-# section-2-table
+# Data sources for street-scale urban microclimate
 
-**Table:** Compact data-source inventory for metre-scale multimodal microclimate AI.
+Representative urban data sources discussed in the Perspective "The Advent of Multimodal AI for Street-Scale Urban Microclimate". Links were checked on 4 December 2026.
 
-| Data-source family | Contribution and AI role | Representative source(s) | Source links |
-| --- | --- | --- | --- |
-| Street-view imagery | Pedestrian-scale visual context: enclosure, canopy, facade exposure, and street-level cues; local visual encoder. | Global Streetscapes, Mapillary, KartaView, Cityscapes, BDD100K | [Global Streetscapes](https://huggingface.co/datasets/NUS-UAL/global-streetscapes); [Mapillary](https://www.mapillary.com); [KartaView](https://kartaview.org); [Cityscapes](https://www.cityscapes-dataset.com); [BDD100K](https://bdd-data.berkeley.edu) |
-| Satellite and remote sensing imagery | Repeatable city-wide thermal and land-surface context; regional branch anchoring metre-scale prediction. | Google Earth Engine, Landsat, Sentinel, MODIS LST, ECOSTRESS | [GEE](https://developers.google.com/earth-engine/datasets); [Landsat](https://earthexplorer.usgs.gov); [Sentinel](https://dataspace.copernicus.eu); [MODIS](https://modis.gsfc.nasa.gov/data/dataprod/mod11.php); [ECOSTRESS](https://ecostress.jpl.nasa.gov) |
-| UAV imagery | Neighbourhood-scale visible and thermal observations between satellite and street views; district thermal scene input. | UAVid, Hessigheim 3D, SkyScapes, ISPRS Potsdam | [UAVid](https://uavid.nl); [Hessigheim](https://doi.org/10.1016/j.ophoto.2021.100001); [SkyScapes](https://www.dlr.de/en/eoc/about-us/remote-sensing-technology-institute/photogrammetry-and-image-analysis/public-datasets/dlr-skyscapes); [Potsdam](https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/2d-sem-label-potsdam.aspx) |
-| LiDAR and elevation data | Three-dimensional terrain, building, and vegetation geometry; shading, radiation, and airflow reasoning input. | OpenTopography, USGS 3DEP, AHN4, Copernicus DEM, FABDEM | [OpenTopography](https://opentopography.org); [3DEP](https://www.usgs.gov/3d-elevation-program); [AHN4](https://www.ahn.nl); [Copernicus DEM](https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model); [FABDEM](https://data.bris.ac.uk/data/dataset/25wfy0f9ukoge2gs7a5mqpq2j7) |
-| Urban morphology and 3D city data | Interpretable built-form descriptors of canyon geometry, density, and urban structure; structural context encoder. | Open Buildings, GHSL, OSM buildings, VoxCity | [Open Buildings](https://source.coop/vida/google-microsoft-osm-open-buildings); [GHSL](https://human-settlement.emergency.copernicus.eu); [OSM](https://www.openstreetmap.org); [VoxCity](https://github.com/kunifujiwara/VoxCity) |
-| Land use and land cover | Surface composition, vegetation, imperviousness, and land heterogeneity; environmental context input. | ESA WorldCover, Dynamic World, URA Master Plan, OneMap | [ESA WorldCover](https://esa-worldcover.org); [Dynamic World](https://dynamicworld.app); [URA](https://www.ura.gov.sg/maps/); [OneMap](https://www.onemap.gov.sg) |
-| Meteorological and weather data | Temperature, humidity, wind, and radiation forcing; temporal driver; and validation branch. | ERA5, Open-Meteo, Meteostat, NEA real-time weather | [ERA5](https://cds.climate.copernicus.eu); [Open-Meteo](https://open-meteo.com); [Meteostat](https://meteostat.net); [NEA/data.gov.sg](https://data.gov.sg) |
-| Mobile and human-scale sensing | Direct human-experienced thermal exposure and local variability, supervision, and exposure-grounding layer. | ASHRAE DB II, DORN, Cozie, Netatmo, CrowdQC+ | [ASHRAE DB II](https://github.com/CenterForTheBuiltEnvironment/ashrae-db-II); [DORN](https://github.com/FedericoTartarini/dorn-longitudinal-tc-study); [Cozie](https://cozie.app); [Netatmo](https://weathermap.netatmo.com); [CrowdQC+](https://github.com/dafenner/CrowdQCplus) |
-| Physics-simulation outputs | Dense MRT, UTCI/WBGT/PET relevant fields, including radiation, wind, humidity, temperature, and airflow outputs, as well as hard-to-measure targets and intervention labels; physical constraints. | PALM, GEO4PALM, SanDyPALM, UMEP/SOLWEIG, OpenFOAM | [PALM](https://palm.muk.uni-hannover.de); [GEO4PALM](https://github.com/dongqi-DQ/GEO4PALM); [SanDyPALM](https://gmd.copernicus.org/articles/18/6063/2025/); [UMEP](https://umep-docs.readthedocs.io); [OpenFOAM](https://openfoam.org) |
+
+## Satellite imagery
+
+| Source | Provider | Finest resolution | Coverage | Access and licence |
+|---|---|---|---|---|
+| [Sentinel-2 MultiSpectral Instrument](https://sentiwiki.copernicus.eu/web/s2-mission) | European Space Agency for the EU Copernicus programme | 10 m (4 bands), 20 m (6 bands), 60 m (3 bands) | Land from 56°S to 82.8°N, since 2015, every 5 days at the Equator | Free and open (Copernicus Sentinel data policy) |
+| [Landsat 9 Operational Land Imager 2](https://science.nasa.gov/mission/landsat-9/) | NASA and US Geological Survey | 30 m multispectral, 15 m panchromatic | Global, since September 2021, every 16 days (8 days with Landsat 8) | Free of charge |
+| [PlanetScope](https://docs.planet.com/data/imagery/planetscope/) | Planet Labs (commercial) | About 3 m | Nearly all land daily, since July 2014 | Paid licence |
+
+## Satellite land surface temperature
+
+| Source | Provider | Finest resolution | Coverage | Access and licence |
+|---|---|---|---|---|
+| [Landsat 9 Thermal Infrared Sensor 2](https://science.nasa.gov/mission/landsat-9/) | NASA and US Geological Survey | 100 m, delivered on a 30 m grid | Global, since September 2021, every 16 days (8 days with Landsat 8) | Free of charge |
+| [ECOSTRESS land surface temperature (ECO_L2T_LSTE v002)](https://doi.org/10.5067/ECOSTRESS/ECO_L2T_LSTE.002) | NASA Jet Propulsion Laboratory, LP DAAC | 70 m | About 52°N to 52°S, since July 2018, varying overpass times | Free, openly shared without restriction |
+| [MODIS Terra land surface temperature (MOD11A1 v061)](https://doi.org/10.5067/MODIS/MOD11A1.061) | NASA, LP DAAC | 1 km, daily | Global, February 2000 to 1 December 2026 (Terra acquisitions ended) | Free, openly shared without restriction |
+| [HotSat thermal imagery](https://www.satellitevu.com/) | Satellite Vu (commercial) | Up to 3.5 m, day and night | Tasked worldwide, since 2026 | Paid licence |
+
+## Laser scans (LiDAR)
+
+| Source | Provider | Finest resolution | Coverage | Access and licence |
+|---|---|---|---|---|
+| [National LIDAR Programme](https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme) | Environment Agency, England | 1 m elevation grids and point cloud | All of England, first full survey 2017 to 2023 | Open Government Licence v3.0 |
+| [Actueel Hoogtebestand Nederland (AHN)](https://www.ahn.nl/) | AHN programme, Netherlands | About 10 to 14 points per m² (AHN4) | Netherlands, AHN6 released in parts since October 2025 | Open data |
+| [PNOA-LiDAR](https://pnoa.ign.es/pnoa-lidar) | Instituto Geográfico Nacional, Spain | 0.5 to 5 points per m², depending on survey | All of Spain, three national surveys from 2009 to 2025 | Free, compatible with CC BY 4.0 |
+
+## Drone surveys
+
+| Source | Provider | Finest resolution | Coverage | Access and licence |
+|---|---|---|---|---|
+| [Thermal Bridges on Building Rooftops raw images](https://doi.org/10.5281/zenodo.7360996) | Karlsruhe Institute of Technology | 2,848 thermal and 2,848 colour drone images | Karlsruhe city centre, Germany | CC BY 4.0 |
+| [Thermal images of multi-family buildings](https://doi.org/10.5281/zenodo.7195616) | Karlsruhe Institute of Technology | 275 drone and 693 handheld thermal images | Four buildings in Karlsruhe, Germany | CC BY 4.0 |
+| [OpenAerialMap](https://openaerialmap.org/legal/) | Open Imagery Network contributors | Varies by upload | Worldwide, where images are contributed | CC BY 4.0 |
+
+## Weather stations
+
+| Source | Provider | Finest resolution | Coverage | Access and licence |
+|---|---|---|---|---|
+| [Global Historical Climatology Network hourly (GHCNh) v1](https://doi.org/10.25921/jp3d-3v19) | NOAA National Centers for Environmental Information | Hourly, at each station | Fixed land stations worldwide, records from 1750 | Free |
+| [MIDAS Open, UK land surface stations](https://catalogue.ceda.ac.uk/uuid/dbd451271eb04662beade68da43546e1) | Met Office, via the Centre for Environmental Data Analysis | Hourly and daily | United Kingdom, since 1853 | Open Government Licence |
+| [Climate Data Center station observations](https://opendata.dwd.de/climate_environment/CDC/) | Deutscher Wetterdienst | 10 minutes | Germany | CC BY 4.0 |
+
+## City sensor networks
+
+| Source | Provider | Finest resolution | Coverage | Access and licence |
+|---|---|---|---|---|
+| [FAIRUrbTemp](https://doi.org/10.1038/s41597-026-06804-4) | Amini and colleagues, from 12 European city networks | 811 sensors, sub-hourly to daily | 12 European cities, periods vary by network | CC BY |
+| [Hourly air temperature, Novi Sad urban network](https://doi.org/10.5281/zenodo.7738094) | University of Novi Sad | Hourly, 12 urban sites | Novi Sad, Serbia, 2016 and 2017 | CC BY 4.0 |
+| [Array of Things (archive)](https://arrayofthings.github.io/) | University of Chicago and Argonne National Laboratory | About 130 sensor nodes | Chicago, 2016 to 2021 | Open archive |
+
+## Street-level imagery
+
+| Source | Provider | Finest resolution | Coverage | Access and licence |
+|---|---|---|---|---|
+| [Mapillary](https://www.mapillary.com/terms) | Mapillary | Single photos along contributor routes | Worldwide, crowdsourced | CC BY-SA, automated extraction needs approval |
+| [Global Streetscapes](https://doi.org/10.1016/j.isprsjprs.2024.06.023) | Urban Analytics Lab, National University of Singapore | 10 million labelled images | 688 cities worldwide | CC BY-SA 4.0 |
+| [Street View Static API](https://developers.google.com/maps/documentation/streetview/policies) | Google | Single panoramas | Worldwide, where imagery exists | Paid API, storing or bulk downloading images not allowed |
+
+## Mobile and wearable sensors
+
+| Source | Provider | Finest resolution | Coverage | Access and licence |
+|---|---|---|---|---|
+| [Citizen science dataset on urban heat perception](https://doi.org/10.34810/DATA2717) | Universitat de Barcelona | 296,286 portable sensor readings and 5,169 comfort votes | Five neighbourhoods, Barcelona metropolitan area | CC0 1.0 |
+| [Heat Watch campaigns](https://toolkit.climate.gov/tool/heat-watch-campaigns) | CAPA Strategies | Traverse temperature maps, morning, afternoon and evening | Cities across the United States | Free download per city |
+
+## Mobile-phone data
+
+| Source | Provider | Finest resolution | Coverage | Access and licence |
+|---|---|---|---|---|
+| [Movement Distribution Maps](https://data.humdata.org/dataset/movement-distribution) | Meta Data for Good | Daily, by administrative region | More than 140 countries, since December 2022 | CC BY |
+| [Mobile Spatial Statistics](https://mobaku.jp/) | NTT DOCOMO | 250 m and 500 m grid cells, hourly | Japan, since October 2013 | Paid subscription |
+
+## Physics-based simulations
+
+| Source | Provider | Finest resolution | Coverage | Access and licence |
+|---|---|---|---|---|
+| [PALM model system (PALM-4U)](https://palm.muk.uni-hannover.de/trac) | Leibniz University Hannover | Grid spacing down to 1 m | Set by the user | GPL v3 |
+| [ENVI-met](https://www.envi-met.com/pricing/) | ENVI-met GmbH (commercial) | Set by the user | Set by the user | Paid licence |
+| [SOLWEIG in the Urban Multi-scale Environmental Predictor (UMEP)](https://umep-docs.readthedocs.io/en/latest/OtherManuals/SOLWEIG.html) | UMEP developers | Pixel size of the input surface model | Set by the user | GPL v3 |
+| [OpenFOAM](https://www.openfoam.com/documentation/licencing) | OpenCFD Ltd | Set by the user mesh | Set by the user | GPL v3 |
+
+## Planning documents and technical reports
+
+| Source | Provider | Finest resolution | Coverage | Access and licence |
+|---|---|---|---|---|
+| [CDP Open Data Portal, cities](https://data.cdp.net/) | CDP Worldwide | Annual questionnaire answers per city | Cities that report to CDP | Non-commercial use only, no text or data mining |
+| [Planning Data, local plans](https://www.planning.data.gov.uk/dataset/local-plan) | Ministry of Housing, Communities and Local Government, England | One record per local plan | England | Open Government Licence v3.0 |
+
+## Surveys
+
+| Source | Provider | Finest resolution | Coverage | Access and licence |
+|---|---|---|---|---|
+| [ASHRAE Global Thermal Comfort Database II v2.1](https://doi.org/10.6078/D1F671) | ASHRAE Global Thermal Comfort Database II team | 109,033 comfort votes with paired measurements | Field studies worldwide | Public domain |
+
+## Social media posts
+
+| Source | Provider | Finest resolution | Coverage | Access and licence |
+|---|---|---|---|---|
+| [X API](https://docs.x.com/x-api/introduction) | X Corp. | Single posts, archive since 2006 | Worldwide | Paid, pay-per-use |
+| [Bluesky firehose (AT Protocol)](https://bsky.network/) | Bluesky | Single posts, streamed live | Worldwide | Free open endpoints |
+
+## Licence
+
+This table is shared under CC BY 4.0. Each data source keeps its own licence, listed above.
