@@ -20,7 +20,7 @@ Representative urban data sources discussed in the Perspective "The Advent of Mu
 | [MODIS Terra land surface temperature (MOD11A1 v061)](https://doi.org/10.5067/MODIS/MOD11A1.061) | NASA, LP DAAC | 1 km, daily | Global, February 2000 to 1 December 2026 (Terra acquisitions ended) | Free, openly shared without restriction |
 | [HotSat thermal imagery](https://www.satellitevu.com/) | Satellite Vu (commercial) | Up to 3.5 m, day and night | Tasked worldwide, since 2026 | Paid licence |
 
-## Laser scans (LiDAR)
+## Airborne laser scans
 
 | Source | Provider | Finest resolution | Coverage | Access and licence |
 |---|---|---|---|---|
@@ -83,23 +83,18 @@ Representative urban data sources discussed in the Perspective "The Advent of Mu
 | [SOLWEIG in the Urban Multi-scale Environmental Predictor (UMEP)](https://umep-docs.readthedocs.io/en/latest/OtherManuals/SOLWEIG.html) | UMEP developers | Pixel size of the input surface model | Set by the user | GPL v3 |
 | [OpenFOAM](https://www.openfoam.com/documentation/licencing) | OpenCFD Ltd | Set by the user mesh | Set by the user | GPL v3 |
 
-## Planning documents and technical reports
+## Planning documents and reports
 
 | Source | Provider | Finest resolution | Coverage | Access and licence |
 |---|---|---|---|---|
 | [CDP Open Data Portal, cities](https://data.cdp.net/) | CDP Worldwide | Annual questionnaire answers per city | Cities that report to CDP | Non-commercial use only, no text or data mining |
 | [Planning Data, local plans](https://www.planning.data.gov.uk/dataset/local-plan) | Ministry of Housing, Communities and Local Government, England | One record per local plan | England | Open Government Licence v3.0 |
 
-## Surveys
+## Surveys and social media posts
 
 | Source | Provider | Finest resolution | Coverage | Access and licence |
 |---|---|---|---|---|
 | [ASHRAE Global Thermal Comfort Database II v2.1](https://doi.org/10.6078/D1F671) | ASHRAE Global Thermal Comfort Database II team | 109,033 comfort votes with paired measurements | Field studies worldwide | Public domain |
-
-## Social media posts
-
-| Source | Provider | Finest resolution | Coverage | Access and licence |
-|---|---|---|---|---|
 | [X API](https://docs.x.com/x-api/introduction) | X Corp. | Single posts, archive since 2006 | Worldwide | Paid, pay-per-use |
 | [Bluesky firehose (AT Protocol)](https://bsky.network/) | Bluesky | Single posts, streamed live | Worldwide | Free open endpoints |
 
